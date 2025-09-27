@@ -1,0 +1,86 @@
+/*
+** EPITECH PROJECT, 2025
+** day03
+** File description:
+** day03
+*/
+
+#include <unistd.h>
+
+void my_putchar(char c)
+{
+    write(1, &c, 1);
+}
+
+static void slashing(int x, int mode)
+{
+    int i = 0;
+
+    if (mode == 1){
+        my_putchar('A');
+        while (i < x - 2){
+            my_putchar('B');
+            i++;
+        }
+        my_putchar('A');
+    } else {
+        my_putchar('C');
+        while (i < x - 2){
+            my_putchar('B');
+            i++;
+        }
+        my_putchar('C');
+    }
+}
+
+static void square(int x, int y)
+{
+    int i = 0;
+    int z = 0;
+
+    while (i < y){
+        while (z < x){
+            my_putchar('B');
+            z++;
+        }
+        z = 0;
+        my_putchar('\n');
+        i++;
+    }
+}
+
+static void square2(int x, int y)
+{
+    int i = 0;
+    int z = 0;
+
+    slashing(x, 1);
+    my_putchar('\n');
+    while (i < y - 2){
+        my_putchar('B');
+        while (z < x - 2){
+            my_putchar(' ');
+            z++;
+        }
+        my_putchar('B');
+        z = 0;
+        my_putchar('\n');
+        i++;
+    }
+    slashing(x, 0);
+    my_putchar('\n');
+}
+
+void rush(int x, int y)
+{
+    if (x == 1 || y == 1){
+        square(x, y);
+    } else {
+        square2(x, y);
+    }
+}
+
+int main(void)
+{
+    rush(4, 4);
+}
