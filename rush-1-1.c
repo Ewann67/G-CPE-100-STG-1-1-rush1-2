@@ -8,10 +8,7 @@
 #include <unistd.h>
 #include <stdio.h>
 
-void my_putchar(char c)
-{
-    write(1, &c, 1);
-}
+void my_putchar(char c);
 
 static void print_char(int line, int col, int x, int y)
 {
@@ -41,10 +38,4 @@ void rush(int x, int y)
             print_char(line, col, x, y);
         my_putchar('\n');
     }
-}
-
-int main(void)
-{
-    rush(5, 3);
-    return (0);
 }
