@@ -79,8 +79,3 @@ void rush(int x, int y)
         square2(x, y);
     }
 }
-
-int main(void)
-{
-    rush(4, 4);
-}
