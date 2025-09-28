@@ -30,7 +30,7 @@ static void print_char(int line, int col, int x, int y)
 void rush(int x, int y)
 {
     if (x <= 0 || y <= 0) {
-        fprintf(stderr, "Invalid size n\n");
+        write(1, "Invalid size n\n", 15);
         return;
     }
     for (int line = 0; line < y; line++) {
