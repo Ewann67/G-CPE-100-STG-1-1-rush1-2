@@ -71,8 +71,8 @@ static void square2(int x, int y)
 void rush(int x, int y)
 {
     if (x <= 0 || y <= 0) {
-    write(1, "Invalid size n\n", 15);
-    return;
+        write(1, "Invalid size n\n", 15);
+        return;
     }
     if (x == 1 || y == 1){
         square(x, y);
